@@ -1,0 +1,210 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{mdframed}
+\usepackage{lmodern}
+
+\geometry{margin=2.5cm}
+
+% Estilo de página
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\small IMT2260 -- Teoría de Aprendizaje Automático}
+\lhead{\small PUC Chile, 2026-1}
+\cfoot{\thepage}
+
+% Entorno de ejercicio
+\mdfdefinestyle{ejercicioStyle}{
+  linecolor=black!30,
+  linewidth=0.8pt,
+  backgroundcolor=gray!5,
+  roundcorner=4pt,
+  innertopmargin=8pt,
+  innerbottommargin=8pt,
+  innerleftmargin=10pt,
+  innerrightmargin=10pt,
+  skipabove=6pt,
+  skipbelow=6pt,
+}
+
+\newcounter{ejercicio}[section]
+\newenvironment{ejercicio}{%
+  \stepcounter{ejercicio}%
+  \begin{mdframed}[style=ejercicioStyle]%
+  \noindent\textbf{Ejercicio \thesection.\theejercicio.}\quad\ignorespaces
+}{%
+  \end{mdframed}%
+}
+
+% Formato de secciones
+\titleformat{\section}[block]
+  {\large\bfseries\scshape}
+  {Semana \thesection:}{0.5em}{}
+  [\vspace{2pt}\titlerule\vspace{4pt}]
+
+% Macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\H}{\mathcal{H}}
+\newcommand{\X}{\mathcal{X}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\inner}[2]{\langle #1,\, #2\rangle}
+\newcommand{\LS}{L_S}
+\newcommand{\LD}{L_D}
+
+% -------------------------------------------------------
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Ejercicios -- IMT2260}\\[4pt]
+  {\large Teoría de Aprendizaje Automático}\\[6pt]
+  {\normalsize Pontificia Universidad Católica de Chile \quad|\quad 2026-1}\\
+  {\normalsize Profesor: V. Verdugo \quad Ayudantes: J. Cabello, I. Vergara}
+\end{center}
+
+\vspace{4pt}\hrule\vspace{12pt}
+
+% -------------------------------------------------------
+\section{Riesgo Empírico y Clases Finitas}
+
+\begin{ejercicio}
+Pruebe que bajo el supuesto de realización, con probabilidad 1, tenemos que
+$L_S(h^*) = 0$,
+donde $S$ es un conjunto de entrenamiento tal que $S_{\X} \sim D^m$ y etiquetado según $f$.
+En particular, concluya que $L_S(h_S) = 0$ con probabilidad 1.
+\end{ejercicio}
+
+% -------------------------------------------------------
+\section{PAC Learning}
+
+\begin{ejercicio}
+Sea $\H$ una clase de hipótesis para una tarea de aprendizaje donde $\X = \{0,1\}$.
+Suponga que $\H$ es PAC learnable y sea $m_{\H}$ la función de sample complexity.
+Pruebe que $m_{\H}$ es una función decreciente en cada uno de sus parámetros $\varepsilon$ y $\delta$.
+\end{ejercicio}
+
+\begin{ejercicio}
+Suponga que tenemos una función de pérdida $\ell$ tal que $\ell \leq M$.
+Pruebe que en este caso se tiene el Teorema~1 con una sample complexity de a lo más
+\[
+  \frac{2M^2}{\varepsilon^2}\log\!\left(\frac{2|\H|}{\delta}\right).
+\]
+\end{ejercicio}
+
+% -------------------------------------------------------
+\section{La Clase de Semiespacios}
+
+\begin{ejercicio}
+Suponga que $A$ es una matriz simétrica no invertible. Pruebe que la inversa de Moore--Penrose
+de $A$ es $A^+ = VD^+V^\top$, donde $A = VDV^\top$ es la descomposición espectral de $A$, y
+$D^+$ es la matriz definida por
+\[
+  D^+_{ii} =
+  \begin{cases}
+    0        & \text{si } D_{ii} = 0,\\
+    1/D_{ii} & \text{si } D_{ii} > 0.
+  \end{cases}
+\]
+\end{ejercicio}
+
+% -------------------------------------------------------
+\section{Dimensión de Vapnik-Chervonenkis}
+
+\begin{ejercicio}
+Dé un ejemplo de clase finita con tamaño arbitrariamente grande, pero con dimensión de VC igual a 1.
+\end{ejercicio}
+
+\begin{ejercicio}
+Considere $a \geq 1$ y $b \geq 0$. Pruebe que si $x \geq 4a\log(2a)+2b$ entonces $x \geq a\log(x)+b$.
+\end{ejercicio}
+
+\begin{ejercicio}
+Verifique que $|\H_C| = |Q_0|+|Q_1|$.
+\end{ejercicio}
+
+\begin{ejercicio}
+Verifique que $Q_1 = \H^*_{C'}$.
+\end{ejercicio}
+
+\begin{ejercicio}
+Pruebe que
+\[
+  \E_{S\sim D^m}\!\left[\max_{h\in\H}|\LS(h)-\LD(h)|\right]
+  \;\leq\;
+  \E_{S,S'\sim D^m}\!\left[\E_{\sigma\sim U^m}\!\left[
+    \sup_{h\in\H}\frac{1}{m}\left|\sum_{i=1}^m \sigma_i\bigl(\ell(h,S_i)-\ell(h,S'_i)\bigr)\right|
+  \right]\right],
+\]
+donde $U$ es la distribución uniforme sobre $\{-1,1\}$.
+\textit{Hint}: Use la desigualdad de Jensen, más de una vez si es necesario.
+\end{ejercicio}
+
+\begin{ejercicio}
+Sea $X$ una variable aleatoria y consideremos $w > 0$ y $v \geq e$ tales que para todo $\rho \geq 0$ se tiene
+\[
+  \Prob(|X| > \rho) \;\leq\; 2v\exp\!\left(-\frac{\rho^2}{w^2}\right).
+\]
+Entonces, demuestre que $\E(|X|) \leq w\!\left(4 + \sqrt{\log v}\right)$.
+\end{ejercicio}
+
+% -------------------------------------------------------
+\section{Aprendizaje Convexo}
+
+\begin{ejercicio}
+Pruebe que las funciones $\text{max}(\cdot,0)$ y $|\cdot|$ son funciones convexas.
+\end{ejercicio}
+
+\begin{ejercicio}
+Sean $g_1$ y $g_2$ funciones $\rho_1$-Lipschitz y $\rho_2$-Lipschitz, respectivamente.
+Pruebe que $g_1 \circ g_2$ es $\rho_1\rho_2$-Lipschitz.
+\end{ejercicio}
+
+\begin{ejercicio}
+Pruebe que la función $f(x) = \log(1+\exp(x))$ es $1$-suave.
+\end{ejercicio}
+
+\begin{ejercicio}
+Considere una función $g:\R\to\R$ que es $\beta$-suave, y sea $f:\R^d\to\R$ definida por
+$f(w) = g\!\left(\inner{w}{x}+b\right)$ para algún $x\in\R^d$ y $b\in\R$.
+\begin{enumerate}[label=(\alph*), itemsep=2pt]
+  \item Pruebe que $f$ es $\beta\norm{x}^2$-suave.
+  \item Cuando $g$ es no-negativa, concluya que $f$ es $2\beta\norm{x}^2$-autoacotada.
+\end{enumerate}
+\end{ejercicio}
+
+% -------------------------------------------------------
+\section{Regularización y Estabilidad}
+
+\begin{ejercicio}
+Sea el problema de \emph{Regularized Loss Minimization} (RLM) dado por
+\[
+  w^* \;=\; \arg\min_{w\in\R^d} \left[\frac{1}{m}\sum_{i=1}^m \ell(w, z_i) + \frac{\lambda}{2}\norm{w}^2\right].
+\]
+Pruebe que $w^*$ es la solución óptima al problema de RLM para el caso de regresión lineal
+con pérdida cuadrática, obteniendo una expresión cerrada para $w^*$.
+\end{ejercicio}
+
+\begin{ejercicio}
+Para el caso de tareas de aprendizaje \emph{Convexo-Suave-Acotado} (CSB), derive un corolario
+análogo al resultado de garantía de aprendizaje obtenido para el caso CLB
+(\emph{Convexo-Lipschitz-Acotado}) usando el algoritmo RLM.
+\end{ejercicio}
+
+\vspace{12pt}
+\hrule
+\begin{center}
+  \small\textit{Total: 16 ejercicios $\;\cdot\;$ Semanas 2--7}
+\end{center}
+
+\end{document}
